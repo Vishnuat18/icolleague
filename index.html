@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hema's Website</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Hema's Website</h1>
+        <nav>
+            <button onclick="showSection('home')">Home (Assistant)</button>
+            <button onclick="showSection('contacts')">Contacts</button>
+            <button onclick="showSection('documents')">Documents</button>
+            <button onclick="showSection('add-contact')">Add Contact</button>
+            <button onclick="showSection('profile')">Profile</button>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <!-- Dashboard Content will be injected here -->
+    </main>
+
+    <!-- Hidden Templates -->
+    <div id="add-contact-section" style="display:none;">
+        <h2>Add New Contact</h2>
+        <form onsubmit="saveContact(event)">
+            <label for="name">Name:</label><br>
+            <input type="text" id="name" name="name" required><br>
+            <label for="role">Role:</label><br>
+            <input type="text" id="role" name="role"><br>
+            <label for="location">Location:</label><br>
+            <input type="text" id="location" name="location"><br>
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email"><br>
+            <label for="phone">Phone:</label><br>
+            <input type="text" id="phone" name="phone"><br><br>
+            <button type="submit">Save Contact</button>
+        </form>
+    </div>
+
+    <div id="add-document-section" style="display:none;">
+        <h2>Add New Document</h2>
+        <form onsubmit="saveDocument(event)">
+            <label for="title">Document Title:</label><br>
+            <input type="text" id="title" name="title" required><br>
+            <label for="content">Summary/Content:</label><br>
+            <textarea id="content" name="content" rows="4" style="width: 100%; margin-bottom: 10px;"></textarea><br>
+            <button type="submit">Save Document</button>
+        </form>
+    </div>
+
+    <div id="assistant-section-template" style="display:none;">
+        <h2>Virtual Assistant</h2>
+        <p>Ask me to "Find [Name]" or "Show contacts".</p>
+        <div id="chat-container">
+            <!-- Content will be restored from assistantChatHistory -->
+        </div>
+        <div id="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Type a message..." onkeypress="handleCheckEnter(event)">
+            <button onclick="handleAssistantQuery()">Send</button>
+            <button onclick="clearAssistantChat()" style="background-color: #888;">Clear</button>
+        </div>
+    </div>
+
+    <div id="profile-section-template" style="display:none;">
+        <div class="profile-card">
+            <h2>User Profile</h2>
+            <div class="profile-info">
+                <p><strong>Username:</strong> <span id="prof-username"></span></p>
+                <p><strong>Status:</strong> Active</p>
+                <p><strong>Joined:</strong> February 2026</p>
+            </div>
+            <button onclick="logout()" style="background-color: #d32f2f; margin-top: 20px;">Logout</button>
+        </div>
+    </div>
+
+    <!-- Template for Contact Chat -->
+    <div id="contact-chat-section-template" style="display:none;">
+        <h2 id="chat-with-name">Chat</h2>
+        <div id="chat-container">
+            <!-- Specific contact chat history loaded here -->
+        </div>
+        <div id="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Type a message...">
+            <button id="chat-send-btn">Send</button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

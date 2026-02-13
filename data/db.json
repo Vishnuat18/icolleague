@@ -1,0 +1,50 @@
+{
+  "contacts": [
+    {
+      "name": "Vishnu",
+      "role": "devloper",
+      "location": "salem",
+      "email": "vishnu@gmail.com",
+      "phone": "1234567890",
+      "id": 1
+    },
+    {
+      "name": "kiran",
+      "role": "developer",
+      "location": "salem",
+      "email": "kiran@gmail.com",
+      "phone": "1234567890",
+      "id": 2
+    },
+    {
+      "name": "rohith",
+      "role": "designer",
+      "location": "Madurai",
+      "email": "rohtih@gmail.com",
+      "phone": "1234567890",
+      "id": 3
+    },
+    {
+      "name": "senthil",
+      "role": "Dummy",
+      "location": "dummy",
+      "email": "dummy@gmail.com",
+      "phone": "1234567890",
+      "id": 4
+    }
+  ],
+  "documents": [],
+  "messages": [],
+  "users": [
+    {
+      "id": "1",
+      "username": "admin",
+      "password": "password123"
+    },
+    {
+      "username": "admin123",
+      "password": "admin123",
+      "id": "KeJL4G-"
+    }
+  ]
+}

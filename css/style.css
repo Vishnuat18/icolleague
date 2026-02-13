@@ -1,0 +1,276 @@
+/* Minimalist & Compact Design - style.css */
+
+:root {
+    --bg-color: #f8f9fa;
+    --card-bg: #ffffff;
+    --text-color: #212529;
+    --text-muted: #6c757d;
+    --accent-color: #000000;
+    --accent-hover: #333333;
+    --border-color: #dee2e6;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --radius: 6px;
+    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    margin: 0;
+    padding: 10px;
+    line-height: 1.4;
+    font-size: 15px;
+}
+
+/* Layout */
+header {
+    max-width: 800px;
+    margin: 0 auto 20px auto;
+    text-align: center;
+}
+
+h1 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    margin-bottom: 15px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+nav button {
+    background: white;
+    border: 1px solid var(--text-color);
+    color: var(--text-color);
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+nav button:hover,
+nav button:active {
+    background: var(--text-color);
+    color: white;
+}
+
+/* Main Container */
+#main-content {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    min-height: 300px;
+    border: 1px solid var(--border-color);
+}
+
+/* Typography & Headings */
+h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+p {
+    color: var(--text-color);
+    margin-bottom: 15px;
+}
+
+/* Forms & Inputs */
+form {
+    max-width: 100%;
+}
+
+label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ced4da;
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 0.95em;
+    box-sizing: border-box;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Buttons */
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+button[type="submit"],
+#chat-input-area button {
+    background: var(--accent-color);
+    color: white;
+    border: 1px solid var(--accent-color);
+    padding: 8px 18px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 0.95em;
+    transition: background-color 0.2s;
+}
+
+button[type="submit"]:hover,
+#chat-input-area button:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
+/* Chat Interface */
+#chat-container {
+    height: 350px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 15px;
+    background: #fff;
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.chat-message {
+    padding: 8px 12px;
+    border-radius: 8px;
+    max-width: 75%;
+    font-size: 0.95em;
+    line-height: 1.4;
+    border: 1px solid transparent;
+}
+
+.chat-message.bot {
+    background: #f1f3f5;
+    color: var(--text-color);
+    align-self: flex-start;
+    border-color: var(--border-color);
+}
+
+.chat-message.user {
+    background: var(--text-color);
+    color: white;
+    align-self: flex-end;
+}
+
+#chat-input-area {
+    display: flex;
+    gap: 8px;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 0.95em;
+}
+
+th,
+td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    font-weight: 600;
+    background: #f8f9fa;
+}
+
+/* Profile Card */
+.profile-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 25px;
+    text-align: center;
+    max-width: 350px;
+    margin: 20px auto;
+}
+
+.profile-info {
+    text-align: left;
+    margin: 15px 0;
+    font-size: 0.95em;
+}
+
+/* Document List */
+#document-list div {
+    background: white !important;
+    border: 1px solid var(--border-color) !important;
+    border-left: 4px solid var(--text-color) !important;
+    padding: 12px !important;
+    margin-bottom: 8px !important;
+}
+
+/* Auth Pages */
+.auth-container {
+    max-width: 360px;
+    margin: 40px auto;
+    padding: 30px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+}
+
+.auth-container h2 {
+    margin-bottom: 20px;
+    font-weight: 400;
+    font-size: 1.4rem;
+}
+
+.auth-container input {
+    margin-bottom: 15px;
+}
+
+.auth-container button {
+    width: 100%;
+    margin-top: 5px;
+}
+
+/* Utilities */
+button[style*="background-color: #d32f2f"],
+button[style*="background-color: #f44336"] {
+    background-color: #fa5252 !important;
+    border-color: #fa5252 !important;
+    color: white !important;
+}
+
+button[style*="background-color: #888"] {
+    background-color: #868e96 !important;
+    border-color: #868e96 !important;
+    color: white !important;
+}
